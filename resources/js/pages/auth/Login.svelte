@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Button } from "@/components/ui/button";
 	import { Input } from "@/components/ui/input";
-	import App from "@/layouts/App.svelte";
-	import { useForm } from "@inertiajs/svelte";
+	import Simple from "@/layouts/Simple.svelte";
+	import { Link, useForm } from "@inertiajs/svelte";
 
 	const form = useForm({
 		email: "test@example.com",
@@ -18,9 +18,9 @@
 	}
 </script>
 
-<App>
+<Simple>
 	<div class="w-full max-w-sm mx-auto">
-		<h4 class="mb-4">Sign In</h4>
+		<h4 class="mb-4 text-center">Sign In</h4>
 
 		<form onsubmit={submit}>
 			<div class="mb-3">
@@ -44,5 +44,9 @@
 				{form.processing ? "Signing in..." : "Sign in"}
 			</Button>
 		</form>
+
+		<div class="mt-10 text-center">
+			<Link href="/" class="text-xs">&larr; Back to Home</Link>
+		</div>
 	</div>
-</App>
+</Simple>

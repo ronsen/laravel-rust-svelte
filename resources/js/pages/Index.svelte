@@ -1,13 +1,8 @@
 <script lang="ts">
-	import { buttonVariants } from "@/components/ui/button";
+	import { Button, buttonVariants } from "@/components/ui/button";
 	import App from "@/layouts/App.svelte";
 	import { Link } from "@inertiajs/svelte";
-
-	interface PaginationLink {
-		url: string;
-		label: string;
-		active: boolean;
-	}
+	import { ChevronLeft, ChevronRight } from "@lucide/svelte";
 
 	interface Post {
 		id: number;
@@ -20,7 +15,8 @@
 	interface Props {
 		posts: {
 			data: Post[];
-			links: PaginationLink[];
+			next_page_url: string | null;
+			prev_page_url: string | null;
 		};
 		laravelVersion: string;
 	}
@@ -36,20 +32,32 @@
 			</div>
 		{/each}
 
-		<div class="mt-6">
-			<div class="flex justify-center items-center">
-				{#each posts.links as link}
-					<Link
-						href={link.url}
-						class={buttonVariants({
-							variant: link.active ? "default" : "ghost",
-							size: "sm",
-						})}
-					>
-						{@html link.label}
-					</Link>
-				{/each}
-			</div>
+		<div class="flex justify-between items-center gap-4 mt-6">
+			{#if posts.prev_page_url}
+				<Link
+					href={posts.prev_page_url}
+					class={buttonVariants({ variant: "outline" })}
+				>
+					<ChevronLeft class="size-4" />
+				</Link>
+			{:else}
+				<Button variant="outline" disabled>
+					<ChevronLeft class="size-4" />
+				</Button>
+			{/if}
+
+			{#if posts.next_page_url}
+				<Link
+					href={posts.next_page_url}
+					class={buttonVariants({ variant: "outline" })}
+				>
+					<ChevronRight class="size-4" />
+				</Link>
+			{:else}
+				<Button variant="outline" disabled>
+					<ChevronRight class="size-4" />
+				</Button>
+			{/if}
 		</div>
 	{/if}
 

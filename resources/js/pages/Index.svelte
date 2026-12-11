@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { buttonVariants } from "@/components/ui/button";
 	import App from "@/layouts/App.svelte";
 
 	interface Props {

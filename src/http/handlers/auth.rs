@@ -3,7 +3,7 @@ use laravel::hash::Password;
 use laravel::inertia::{self, Inertia, Page, props};
 use laravel::prelude::*;
 
-use crate::http::handlers::welcome;
+use crate::http::handlers::home;
 use crate::models::User;
 
 #[laravel::input]
@@ -24,7 +24,7 @@ pub async fn show()-> Page {
 pub async fn login(auth: Auth<User>, form: Valid<Login>) -> laravel::Result<Redirect> {
 	auth.attempt(&form.email, &form.password).remember(true).await?;
 
-	Ok(Redirect::intended(welcome::show, ()))
+	Ok(Redirect::intended(home::index, ()))
 }
 
 pub async fn logout(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Redirect> {

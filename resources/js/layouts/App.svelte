@@ -36,9 +36,12 @@
 					Sign Out
 				</button>
 			{:else}
-				<a href="/login" class={buttonVariants({ variant: "ghost" })}>
+				<Link
+					href="/login"
+					class={buttonVariants({ variant: "ghost" })}
+				>
 					Sign In
-				</a>
+				</Link>
 			{/if}
 		</div>
 	</div>

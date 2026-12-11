@@ -4,4 +4,6 @@
 	let { children }: { children: Snippet } = $props();
 </script>
 
-{@render children()}
+<main class="w-full md:max-w-lg mx-auto p-10">
+	{@render children()}
+</main>

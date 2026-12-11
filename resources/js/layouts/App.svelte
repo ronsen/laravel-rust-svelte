@@ -27,7 +27,7 @@
 		<div
 			class="mx-auto flex h-12 w-full max-w-3xl items-center justify-between px-4 sm:px-6"
 		>
-			<Link href="/"><span>{appName}</span></Link>
+			<Link href="/" class="font-bold"><span>{appName}</span></Link>
 			{#if user}
 				<button
 					onclick={logout}
@@ -44,6 +44,6 @@
 	</div>
 </nav>
 
-<main class="w-full md:max-w-lg mx-auto p-10">
+<main class="w-full md:max-w-3xl mx-auto px-4 sm:px-6 py-6">
 	{@render children()}
 </main>

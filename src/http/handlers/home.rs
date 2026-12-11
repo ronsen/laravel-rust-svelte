@@ -1,5 +1,16 @@
 use laravel::inertia::{self, Page, props};
 
-pub async fn index() -> Page {
-    inertia::render("Index", props! { laravelVersion => laravel::VERSION })
+use crate::models::Post;
+
+pub async fn index() -> laravel::Result<Page> {
+    let posts = Post::query()
+        .order_by(Post::created_at.desc())
+        .order_by(Post::id.desc())
+        .paginate(10)
+        .await?;
+
+    Ok(inertia::render(
+        "Index",
+        props! { posts, laravelVersion => laravel::VERSION },
+    ))
 }

@@ -1,8 +1,48 @@
 <script lang="ts">
+	import { buttonVariants } from "@/components/ui/button";
+	import { Link, router, usePage } from "@inertiajs/svelte";
 	import type { Snippet } from "svelte";
 
 	let { children }: { children: Snippet } = $props();
+
+	interface User {
+		id: number;
+		name: string;
+		email: string;
+	}
+
+	const page = usePage();
+	const appName = $derived(String(page.props.name ?? "Laravel"));
+	const user = $derived((page.props.user as User | null) ?? null);
+
+	function logout() {
+		router.post("/logout");
+	}
 </script>
+
+<nav class="bg-background text-foreground flex flex-col">
+	<div
+		class="bg-background/80 border-border sticky top-0 z-10 border-b backdrop-blur"
+	>
+		<div
+			class="mx-auto flex h-12 w-full max-w-3xl items-center justify-between px-4 sm:px-6"
+		>
+			<Link href="/"><span>{appName}</span></Link>
+			{#if user}
+				<button
+					onclick={logout}
+					class={buttonVariants({ variant: "ghost" })}
+				>
+					Sign Out
+				</button>
+			{:else}
+				<a href="/login" class={buttonVariants({ variant: "ghost" })}>
+					Sign In
+				</a>
+			{/if}
+		</div>
+	</div>
+</nav>
 
 <main class="w-full md:max-w-lg mx-auto p-10">
 	{@render children()}

@@ -1,16 +1,8 @@
 <script lang="ts">
-	import { Button, buttonVariants } from "@/components/ui/button";
+	import Pagination from "@/components/Pagination.svelte";
 	import App from "@/layouts/App.svelte";
+	import type { Post } from "@/types";
 	import { Link } from "@inertiajs/svelte";
-	import { ChevronLeft, ChevronRight } from "@lucide/svelte";
-
-	interface Post {
-		id: number;
-		title: string;
-		body: string;
-		created_at: string;
-		updated_at: string;
-	}
 
 	interface Props {
 		posts: {
@@ -32,33 +24,7 @@
 			</div>
 		{/each}
 
-		<div class="flex justify-between items-center gap-4 mt-6">
-			{#if posts.prev_page_url}
-				<Link
-					href={posts.prev_page_url}
-					class={buttonVariants({ variant: "outline" })}
-				>
-					<ChevronLeft class="size-4" />
-				</Link>
-			{:else}
-				<Button variant="outline" disabled>
-					<ChevronLeft class="size-4" />
-				</Button>
-			{/if}
-
-			{#if posts.next_page_url}
-				<Link
-					href={posts.next_page_url}
-					class={buttonVariants({ variant: "outline" })}
-				>
-					<ChevronRight class="size-4" />
-				</Link>
-			{:else}
-				<Button variant="outline" disabled>
-					<ChevronRight class="size-4" />
-				</Button>
-			{/if}
-		</div>
+		<Pagination links={posts} />
 	{/if}
 
 	<div class="mt-10 text-xs text-center">Laravel Rust v{laravelVersion}</div>

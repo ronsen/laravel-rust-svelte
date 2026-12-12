@@ -1,13 +1,6 @@
 <script lang="ts">
 	import App from "@/layouts/App.svelte";
-
-	interface Post {
-		id: number;
-		title: string;
-		body: string;
-		created_at: string;
-		updated_at: string;
-	}
+	import type { Post } from "@/types";
 
 	interface Props {
 		post: Post;

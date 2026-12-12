@@ -1,15 +1,10 @@
 <script lang="ts">
 	import { buttonVariants } from "@/components/ui/button";
+	import type { User } from "@/types";
 	import { Link, router, usePage } from "@inertiajs/svelte";
 	import type { Snippet } from "svelte";
 
 	let { children }: { children: Snippet } = $props();
-
-	interface User {
-		id: number;
-		name: string;
-		email: string;
-	}
 
 	const page = usePage();
 	const appName = $derived(String(page.props.name ?? "Laravel"));

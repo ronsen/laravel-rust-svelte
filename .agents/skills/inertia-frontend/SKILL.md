@@ -3,7 +3,7 @@ name: inertia-frontend
 description: Builds Inertia v3, Svelte, TypeScript, and Tailwind frontend pages and forms in a Laravel for Rust application. Use when creating or editing files under resources/js/, resources/css/, resources/views/, or wiring Inertia responses and shared props.
 ---
 
-# Inertia Frontend (Svelte + TypeScript + Vite Plus)
+# Inertia Frontend (Svelte + TypeScript + Vite)
 
 Consult `<docs>/inertia.md` (via `node .agents/skills/writing-laravel-rust-apps/scripts/docs-path.mjs`) for Laravel for Rust's server-side Inertia integration (rendering, deferred/live props, flash data, error pages, SSR, and testing). For client-side Inertia v3 APIs (`@inertiajs/svelte`, `<Form>`, `useForm`, persistent layouts, manual visits, scroll management), you can also consult the official Inertia docs at https://inertiajs.com/docs/v3—just note that server-side examples there are written in Laravel PHP, so always check the installed `<docs>/inertia.md` for the Rust API.
 
@@ -41,7 +41,6 @@ Put reusable components in `resources/js/components/`, layouts in `resources/js/
 
 ```sh
 npm run types:check   # TypeScript typecheck (tsc --noEmit)
-npm run check         # Vite Plus lint/format check
 npm run build         # Production frontend build
 npm run build:ssr     # Production client + SSR build
 ```

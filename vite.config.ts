@@ -3,20 +3,10 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
 import laravel from 'laravel-vite-plugin';
-import { defineConfig, lazyPlugins } from 'vite-plus';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
-	lint: {
-		ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**'],
-		options: { denyWarnings: true, typeAware: true, typeCheck: true },
-	},
-	fmt: {
-		printWidth: 120,
-		tabWidth: 4,
-		singleQuote: true,
-		ignorePatterns: ['**/*.md', 'resources/views/**'],
-	},
-	plugins: lazyPlugins(() => [
+	plugins: [
 		laravel({
 			input: 'resources/js/app.ts',
 			refresh: ['resources/views/**'],
@@ -27,7 +17,7 @@ export default defineConfig({
 		svelte(),
 		tailwindcss(),
 		wgslVitePlugin(),
-	]),
+	],
 	server: {
 		host: 'localhost',
 		// The app writes to storage/ and Cargo to target/: neither is a change to the frontend.

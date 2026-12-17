@@ -12,8 +12,8 @@ This is a full-stack Laravel for Rust application with an Inertia + Svelte + Typ
 - `src/config/` — Application configuration structs.
 - `src/console/` — Console commands.
 - `src/events/` & `src/listeners/` — Application events and listeners.
-- `database/migrations/` — SQL migrations.
-- `resources/js/pages/` — Inertia Svelte page components.
+- `database/migrations/` — Database migrations.
+- `resources/js/pages/` — Inertia React page components.
 - `tests/` — Feature and direct component tests (`#[laravel::test]`).
 
 ## Commands
